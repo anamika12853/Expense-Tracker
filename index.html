@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div>
+                <h1>💰 Student Expense Tracker</h1>
+                <p>Manage your money, track your expenses!</p>
+            </div>
+            <div class="header-date" id="todayDate"></div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Dashboard -->
+        <section class="dashboard">
+
+            <div class="card card-blue">
+                <div class="card-top">
+                    <span>Total Expenses</span>
+                    <span class="card-icon">💸</span>
+                </div>
+                <h2 id="totalExpense">₹0</h2>
+                <p>All time spending</p>
+            </div>
+
+            <div class="card card-purple">
+                <div class="card-top">
+                    <span>Monthly Expenses</span>
+                    <span class="card-icon">📅</span>
+                </div>
+                <h2 id="monthlyExpense">₹0</h2>
+                <p>Current month spending</p>
+            </div>
+
+            <div class="card card-green">
+                <div class="card-top">
+                    <span>Yearly Expenses</span>
+                    <span class="card-icon">📊</span>
+                </div>
+                <h2 id="yearlyExpense">₹0</h2>
+                <p>Current year spending</p>
+            </div>
+
+        </section>
+
+        <!-- Charts -->
+        <section class="charts">
+
+            <div class="section-card">
+                <div class="section-heading">
+                    <div>
+                        <h2>Monthly Spending</h2>
+                        <p>Your expenses over the last 6 months</p>
+                    </div>
+                    <span class="heading-icon">📈</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-heading">
+                    <div>
+                        <h2>Expense Categories</h2>
+                        <p>Category-wise spending overview</p>
+                    </div>
+                    <span class="heading-icon">🍩</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Add Expense -->
+        <section class="section-card form-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>➕ Add New Expense</h2>
+                    <p>Enter your expense details below</p>
+                </div>
+            </div>
+
+            <form id="expenseForm">
+
+                <div class="form-group">
+                    <label for="title">Expense Name</label>
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="e.g. Lunch, Books"
+                        maxlength="60"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        step="0.01"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Education">Education</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <button type="submit" class="add-btn">
+                    + Add Expense
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Expense History -->
+        <section class="section-card history">
+
+            <div class="section-heading">
+                <div>
+                    <h2>📋 Expense History</h2>
+                    <p>View and manage your transactions</p>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="🔍 Search expense...">
+
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Education">Education</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="monthFilter">
+                    <option value="all">All Months</option>
+                    <option value="0">January</option>
+                    <option value="1">February</option>
+                    <option value="2">March</option>
+                    <option value="3">April</option>
+                    <option value="4">May</option>
+                    <option value="5">June</option>
+                    <option value="6">July</option>
+                    <option value="7">August</option>
+                    <option value="8">September</option>
+                    <option value="9">October</option>
+                    <option value="10">November</option>
+                    <option value="11">December</option>
+                </select>
+
+                <select id="yearFilter">
+                    <option value="all">All Years</option>
+                </select>
+
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Expense</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="expenseList"></tbody>
+
+                </table>
+
+            </div>
+
+            <div class="table-footer">
+                <h3 id="filterTotal">Filtered Total: ₹0</h3>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Student Expense Tracker | College Mini Project</p>
+        <p>Made with HTML, CSS and JavaScript</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
